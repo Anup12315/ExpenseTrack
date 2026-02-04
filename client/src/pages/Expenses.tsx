@@ -195,9 +195,34 @@ export default function Expenses() {
           <CardHeader className="pb-3">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
               <CardTitle>Transactions</CardTitle>
-              <div className="flex items-center gap-2 w-full sm:w-auto">
+              <div className="flex flex-col sm:flex-row items-center gap-2 w-full sm:w-auto">
+                <div className="flex items-center gap-2">
+                  <Input
+                    type="date"
+                    className="w-[140px] h-9"
+                    value={dateRange.from ? format(dateRange.from, "yyyy-MM-dd") : ""}
+                    onChange={(e) => setDateRange(prev => ({ ...prev, from: e.target.value ? new Date(e.target.value) : undefined }))}
+                  />
+                  <span className="text-muted-foreground text-sm">to</span>
+                  <Input
+                    type="date"
+                    className="w-[140px] h-9"
+                    value={dateRange.to ? format(dateRange.to, "yyyy-MM-dd") : ""}
+                    onChange={(e) => setDateRange(prev => ({ ...prev, to: e.target.value ? new Date(e.target.value) : undefined }))}
+                  />
+                  {(dateRange.from || dateRange.to) && (
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      onClick={() => setDateRange({})}
+                      className="h-8 px-2 text-xs"
+                    >
+                      Clear
+                    </Button>
+                  )}
+                </div>
                 <Select value={filterCategory} onValueChange={setFilterCategory}>
-                  <SelectTrigger className="w-[150px]">
+                  <SelectTrigger className="w-[150px] h-9">
                     <Filter className="mr-2 h-4 w-4 text-muted-foreground" />
                     <SelectValue placeholder="Category" />
                   </SelectTrigger>
